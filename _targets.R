@@ -62,34 +62,34 @@ list(
 
     ## Input raw data files -----
     # gps points
-    tar_target(geo,          here_rel("2_Data", "Input", "geolocsnatl.csv"), format="file"),
+    tar_target(geo,          here_rel("..", "asfra_data", "geolocsnatl.csv"), format="file"),
     # national land cover dataset
-    tar_target(lcd_alias,    here_rel('..', 'NND_Lands', 'input', 'Annual_NLCD_LndCov_2021_CU_C1V1', 'Annual_NLCD_LndCov_2021_CU_C1V1.tif'), format="file"),
+    tar_target(lcd_alias,    here_rel('..', 'asfra_data', 'Annual_NLCD_LndCov_2021_CU_C1V1', 'Annual_NLCD_LndCov_2021_CU_C1V1.tif'), format="file"),
     # national land cover dataset cropped to feral pig range
-#     tar_target(wb_lcd_path,  here_rel("2_Data", "Input", "nlcd_crop_wbdist_c02010_2021.tif"), format="file"),
+#     tar_target(wb_lcd_path,  here_rel("asfra_data", "Input", "nlcd_crop_wbdist_c02010_2021.tif"), format="file"),
     # feral pig range vector
-    tar_target(wb_path,      here_rel("2_Data", "Input", "merged_conus.shp"), format="file"),
+    tar_target(wb_path,      here_rel("..", "asfra_data", "merged_conus.shp"), format="file"),
     # tree cover data
-    tar_target(tc_path,      here_rel("2_Data", "Input", "tc_5070.tif"), format="file"),
+    tar_target(tc_path,      here_rel("..", "asfra_data", "tc_5070.tif"), format="file"),
     # masting species data
-    tar_target(mast_path,    here_rel("2_Data", "Input", "mast_5070.tif"), format="file"),
+    tar_target(mast_path,    here_rel("..", "asfra_data", "mast_5070.tif"), format="file"),
     # roads
-    tar_target(rd1_path,     here_rel("2_Data", "Input", "final_roads1.tif"), format="file"),
-    tar_target(rd2_path,     here_rel("2_Data", "Input", "final_roads2.tif"), format="file"),
-    tar_target(rd3_path,     here_rel("2_Data", "Input", "final_roads3.tif"), format="file"),
+    tar_target(rd1_path,     here_rel("..", "asfra_data", "final_roads1.tif"), format="file"),
+    tar_target(rd2_path,     here_rel("..", "asfra_data", "final_roads2.tif"), format="file"),
+    tar_target(rd3_path,     here_rel("..", "asfra_data", "final_roads3.tif"), format="file"),
     # drought
-    tar_target(drt_q1_path,  here_rel("2_Data", "Input", "USDM_q1", "USDM_20220104.shp"), format="file"),
-    tar_target(drt_q2_path,  here_rel("2_Data", "Input", "USDM_q2", "USDM_20220405.shp"), format="file"),
-    tar_target(drt_q3_path,  here_rel("2_Data", "Input", "USDM_q3", "USDM_20220705.shp"), format="file"),
-    tar_target(drt_q4_path,  here_rel("2_Data", "Input", "USDM_q4", "USDM_20221004.shp"), format="file"),
+    tar_target(drt_q1_path,  here_rel("..", "asfra_data", "USDM_q1", "USDM_20220104.shp"), format="file"),
+    tar_target(drt_q2_path,  here_rel("..", "asfra_data", "USDM_q2", "USDM_20220405.shp"), format="file"),
+    tar_target(drt_q3_path,  here_rel("..", "asfra_data", "USDM_q3", "USDM_20220705.shp"), format="file"),
+    tar_target(drt_q4_path,  here_rel("..", "asfra_data", "USDM_q4", "USDM_20221004.shp"), format="file"),
     # ruggedness
-    tar_target(rgd_path,     here_rel("2_Data", "Input", "rgd_5070.tif"), format="file"),
+    tar_target(rgd_path,     here_rel("..", "asfra_data", "rgd_5070.tif"), format="file"),
     # contiguous US borders
-    tar_target(contus_path,  here_rel('..','..','Input', 'contus_shp','usmapplot_best.shp'), format='file'),
+    tar_target(contus_path,  here_rel('..', 'asfra_data', 'contus_shp','usmapplot_best.shp'), format='file'),
     # daymet data -- precip, max temp, min temp
-    tar_target(dm_prcp_path, here_rel('2_Data', 'Input', 'daymet','daymet_v4_prcp_monttl_na_2022.nc'), format='file'),
-    tar_target(dm_tmax_path, here_rel('2_Data', 'Input', 'daymet','daymet_v4_tmax_monavg_na_2022.nc'), format='file'),
-    tar_target(dm_tmin_path, here_rel('2_Data', 'Input', 'daymet','daymet_v4_tmin_monavg_na_2022.nc'), format='file'),
+    tar_target(dm_prcp_path, here_rel("..", 'asfra_data', 'daymet','daymet_v4_prcp_monttl_na_2022.nc'), format='file'),
+    tar_target(dm_tmax_path, here_rel("..", 'asfra_data', 'daymet','daymet_v4_tmax_monavg_na_2022.nc'), format='file'),
+    tar_target(dm_tmin_path, here_rel("..", 'asfra_data', 'daymet','daymet_v4_tmin_monavg_na_2022.nc'), format='file'),
 
 
   ## Process data -----
@@ -131,11 +131,11 @@ list(
 
     ### Spatial transform check ------
     tar_target(CRS_check_status, CheckAllGeo(wb, lcd, tc, mast, geo2, rd1, rd2, rd3, rgd, prcp, tmax, tmin)),
-    tar_target(write_lcd, writeRaster(lcd, 'lcd_contus_5070_500m.tif', overwrite=TRUE)),
+    tar_target(write_lcd, writeRaster(lcd, '../asfra_data/lcd_contus_5070_500m.tif', overwrite=TRUE)),
   
     ### Formatting US_Grid ------
-    tar_target(grid, MakeCONUSgrid(lcd, wb, contus)),
-    tar_target(grid.output, writeVector(vect(grid), 'tile_grid.shp', overwrite=TRUE)),
+    tar_target(grid, MakeCONUSgrid(lcd, wb, contus, wb_only=FALSE)),
+    tar_target(grid.output, writeVector(vect(grid), '../asfra_data/tile_grid.shp', overwrite=TRUE)),
     tar_target(grid.id, grid$ID),
 
     ### Connect grids to landscape data
@@ -203,7 +203,7 @@ list(
 
     ## Run analysis -----
     tar_target(rf_model, doRanfor(rf_steps2, "full")),
-    tar_target(save_rf_model, saveRDS(rf_model, 'rf_model.rds')),
+    tar_target(save_rf_model, saveRDS(rf_model, '../asfra_data/rf_model.rds')),
 
     ## Predict movement preferences -----
     tar_terra_rast(plands_sprc, PredictLands(land.df_list, rf_model, lands_sprc, rf_steps2, lcd),

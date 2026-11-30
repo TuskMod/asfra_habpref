@@ -1,6 +1,6 @@
 
 SavePredictedLands <- function(plands_sprc, grid, outfile='indiv_plands', namex=''){
-    outdir <- file.path("4_Output", outfile)
+    outdir <- file.path("..", "asfra_data", outfile)
     existing.files <- list.files(outdir)
     if (length(existing.files) > 0) unlink(paste0(outdir, '/*'))
     if(!dir.exists(outdir)){dir.create(outdir)}

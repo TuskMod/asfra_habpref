@@ -1,5 +1,5 @@
 
-MakeCONUSgrid <- function(lcd, wb, contus){
+MakeCONUSgrid <- function(lcd, wb, contus, wb_only=TRUE){
 
     #2. Get coordinates (easting, northing) sequences for grid over u.s., 100km res
     #easting sequence:
@@ -83,8 +83,11 @@ MakeCONUSgrid <- function(lcd, wb, contus){
     all.box$contus_prop[is.na(all.box$contus_prop)] <- 0
 
     # get rid of tiles that don't have contus land in them
-#     all.box <- all.box[all.box$contus_intersect == TRUE]
-    all.box <- all.box[all.box$contus_intersect == TRUE & all.box$wb_intersect == TRUE,]
+    if (wb_only == TRUE){
+        all.box <- all.box[all.box$contus_intersect == TRUE & all.box$wb_intersect == TRUE,]
+    } else {
+        all.box <- all.box[all.box$contus_intersect == TRUE]
+    }
 
     # filter out tiles that don't have enough pig coverage or enough land in the continental US
     all.box$wb_inside <- 0
