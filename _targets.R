@@ -194,7 +194,7 @@ list(
 
     ### False steps -----
     tar_target(ch_list, getConvexHulls(steps_resampled2)),
-    tar_terra_sprc(ch_rasts, getCHrasters(ch_list, lcd_alias)),
+    tar_terra_sprc(ch_rasts, getCHrasters(ch_list, lcd_alias, tc_path, mast_path, rd1_path, rd2_path, rd3_path, drt, rgd_path, prcp, tmax, tmin)),
     tar_target(rf_steps, GenerateFalseSteps(steps_resampled2, ch_rasts, ch_list)),
 
     ## Final preformatting -----

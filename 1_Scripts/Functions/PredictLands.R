@@ -21,6 +21,9 @@ PredictLands <- function(land.df_list, rf_model, lands_sprc, rf_steps2, lcd){
         }
     }
 
+    nacols <- which(apply(landp, 2, function(x) all(is.na(x))))
+    landp[,nacols] <- 0
+
     pred <- predict(rf_model, landp, na.action='na.omit')
 
     #add predictions for presence to land df

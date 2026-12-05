@@ -55,6 +55,7 @@ GenerateFalseSteps <- function(steps_resampled2, ch_rasts, ch_list){
         trp_rf$case_[is.na(trp_rf$case_)] <- TRUE
 
         trp_rf <- trp_rf %>% amt::extract_covariates(lcbl)
+        ## shouldn't we also get the covariates from the other layers? like all the other raster values...
         # x_ y_ t_ X study, animalid, tz, longitude latitude DOP fixType sex age state tc lc mast rgd rd1 rd2 rd3 rd4 rd5 drt dayl prcp tmax tmin state_ordered ID burst_ season case_ X11 X21 X31 X41 X52 X71 X81 X90 X95?
 
         if(i==1){
